@@ -5,7 +5,7 @@ Data comes live from the [REST Countries API](https://restcountries.com).
 
 ## ▶️ Try it online (no install needed)
 
-**[Open Country Explorer on Appetize.io](APPETIZE_LINK_HERE)**
+**[Open Country Explorer on Appetize.io](https://appetize.io/app/b_nfs4hefvzgd6uq4u3x44pmvaz4)**
 
 Runs in your browser on a virtual phone. Nothing to download.
 
