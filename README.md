@@ -1,69 +1,106 @@
-# 📌 Country Explorer
-### Mobile-Desktop Stage Two Task
+# 🌍 Country Explorer
 
-## 📝 Task Brief
-This project is part of the *Mobile-Desktop Stage Two Task* for HNG Internship.  
-The objective is to build a *Flutter mobile application* that allows users to:  
-✅ View a list of countries fetched from an API  
-✅ See detailed information about a selected country  
-✅ Customize the app theme (light/dark mode)  
-✅ Deploy the app to *Appetize.io* for online access
+A Flutter app for exploring every country in the world, built for the **HNG Internship – Mobile Stage Two** task.
+Data comes live from the [REST Countries API](https://restcountries.com).
 
----
+## ▶️ Try it online (no install needed)
 
-## 🌍 Features
+**[Open Country Explorer on Appetize.io](APPETIZE_LINK_HERE)**
 
-### ✅ Country List
-- Fetches and displays a list of countries from a *REST API*.
-- Countries are presented in a *scrollable list*.
-- *Alphabetical Grouping:* Countries are grouped alphabetically with headers for each letter.
-- Includes a *search bar* to filter countries by name.
-
-### ✅ Country Details
-When a country is selected, the app displays additional details, including:
-- *Name*
-- *State/Provinces* (if available)
-- *Flag (image)*
-- *Population*
-- *Capital city*
-- *Current President* (if available)
-- *Continent*
-- *Country code*
-
-### ✅ Advanced Filtering
-Users can filter countries based on:
-- *Continent*
-- *Time Zone*
-- *Language Spoken*
-
-### ✅ Theme Customization
-- A *toggle button* allows users to switch between *light and dark themes*.
-- Theme changes apply to the entire app, including backgrounds, text, and UI components.
-
-### ✅ Deployment to Appetize.io
-- The app is deployed on *Appetize.io*, allowing users to test it online.
+Runs in your browser on a virtual phone. Nothing to download.
 
 ---
 
-## 📱 UI Design
-The app design is based on the *provided Figma reference*.
+## ✨ Features
 
-### 🏠 Home Screen
-- Displays a *list of countries* fetched from the API.
-- Includes a *search bar* for filtering by name.
-- A *filter button* to refine results based on continent, time zone, or language.
-- A *toggle button* for switching between light and dark themes.
+### Explore
+- All **254 countries and territories**, grouped **A–Z** with sticky letter headers
+- **Search** by country name or capital city
+- **Quick continent chips**: tap Africa, Asia, Europe… for one-tap filtering
+- **Advanced filters** (bottom sheet): **continent**, **language** (searchable) and **time zone**, with a live "Show N countries" count
+- **Sort** by name, population or area
+- **List or grid view**
+- **🎲 Surprise me**: opens a random country
+- Pull to refresh, loading placeholders, friendly error and empty states
 
-### 📌 Country Details Screen
-- Displays selected *country details* (name, flag, capital, country code, etc.).
-- Shows a list of *states/provinces* if applicable.
-- A *"Back" button* to return to the home screen.
+### Country details
+- Large flag header with a smooth hero animation
+- Short description with **Read more**
+- Stat cards: **population, area, population density, time zones**
+- Capital, region, government type, demonym
+- Languages, currencies, calling code, internet domain, driving side, ISO codes
+- **Neighbouring countries**: tap to jump to them
+- Copy a country summary to the clipboard
+
+### More
+- **Favourites**: save countries with the ♥ button, kept between launches
+- **Light, dark or system theme**, remembered between launches
+- **Works offline**: country data is cached on the device and refreshed daily
+- Custom app icon and Material 3 design
 
 ---
 
-## 🚀 Installation & Setup
+## 🛠 Tech
 
-### 1️⃣ Clone the Repository
+| | |
+|---|---|
+| Framework | Flutter (Material 3) |
+| State | `provider` |
+| Data | REST Countries API v5 (`http`) |
+| Storage | `shared_preferences` (favourites, theme, offline cache) |
+| Images | `cached_network_image` |
+
+```
+lib/
+├── main.dart                   # App, theme, bottom navigation
+├── theme.dart                  # Colours and light/dark themes
+├── api_service.dart            # REST Countries v5 client (paging, errors)
+├── country.dart                # Country model
+├── countries_provider.dart     # Loading + offline cache
+├── favorites_provider.dart     # Saved countries
+├── theme_provider.dart         # Theme mode
+├── home_screen.dart            # Explore tab
+├── filter_screen.dart          # Filter sheet
+├── country_details_screen.dart # Details page
+├── favorites_screen.dart       # Favourites tab
+├── settings_screen.dart        # Settings tab
+├── widgets.dart                # Shared widgets
+└── format.dart                 # Number formatting
+```
+
+---
+
+## 🚀 Run it yourself
+
+### 1. Clone the repository
 ```sh
-git clone https://github.com/oyeniyi66/country-explorer.git
-cd country-explorer
+git clone https://github.com/oyeniyi66/Country-Explorer.git
+cd Country-Explorer
+```
+
+### 2. Get a REST Countries API key
+The app uses the [REST Countries v5 API](https://restcountries.com), which needs a free API key.
+Sign up at https://restcountries.com/sign-up and copy your key.
+
+### 3. Run the app with your key
+The key is passed in at build time, so it is never committed to the repository:
+```sh
+flutter pub get
+flutter run --dart-define=RC_API_KEY=your_key_here
+```
+
+Build an APK (for a phone or Appetize.io):
+```sh
+flutter build apk --release --dart-define=RC_API_KEY=your_key_here
+```
+The APK is created at `build/app/outputs/flutter-apk/app-release.apk`.
+
+### Run the tests
+```sh
+flutter test
+```
+
+---
+
+## 👤 Author
+**Oyeniyi**: [GitHub](https://github.com/oyeniyi66)
